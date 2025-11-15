@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazer Denúncia - Protege+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header form-header">
+            <a href="index.html" class="back-button" aria-label="Voltar para a página inicial">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                    <path fill-rule="evenodd" d="M11.03 3.97a.75.75 0 010 1.06l-6.22 6.22H21a.75.75 0 010 1.5H4.81l6.22 6.22a.75.75 0 11-1.06 1.06l-7.5-7.5a.75.75 0 010-1.06l7.5-7.5a.75.75 0 011.06 0z" clip-rule="evenodd" />
+                </svg>
+            </a>
+            <h1>Fazer Denúncia</h1>
+        </header>
+
+        <main class="app-main">
+            <form id="form-denuncia" class="form-denuncia">
+                <div class="form-intro">
+                    <p>Todas as informações são <strong>100% anônimas</strong>. Preencha o máximo de detalhes que puder com segurança.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo-violencia">Tipo de Violação (Obrigatório)</label>
+                    <select id="tipo-violencia" name="tipo-violencia" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="negligencia">Negligência</option>
+                        <option value="violencia_fisica">Violência Física</option>
+                        <option value="violencia_psicologica">Violência Psicológica</option>
+                        <option value="exploracao_sexual">Exploração Sexual</option>
+                        <option value="trabalho_infantil">Trabalho Infantil</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição do Fato (Obrigatório)</label>
+                    <textarea id="descricao" name="descricao" rows="6" placeholder="Descreva o que aconteceu, quem são os envolvidos, e com que frequência ocorre. Não inclua informações que possam te identificar." required></textarea>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="localizacao">Localização (Opcional, mas importante)</label>
+                    <input type="text" id="localizacao" name="localizacao" placeholder="Ex: Rua Exemplo, 123, Bairro, Cidade">
+                    <small>Forneça o endereço mais preciso possível para ajudar na investigação.</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" disabled>
+                        Enviar Denúncia Anônima
+                    </button>
+                </div>
+
+            </form>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 Protege+. Todos os direitos reservados.</p>
+            <p><a href="sobre.html">Sobre o Projeto</a></p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("form-denuncia");
+            const tipoViolencia = document.getElementById("tipo-violencia");
+            const descricao = document.getElementById("descricao");
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            const validateField = (field, message) => {
+                const formGroup = field.parentElement;
+                const errorDiv = formGroup.querySelector('.error-message');
+                let isValid = field.value.trim() !== "";
+
+                if (!isValid) {
+                    formGroup.classList.add('invalid');
+                    errorDiv.textContent = message;
+                } else {
+                    formGroup.classList.remove('invalid');
+                    errorDiv.textContent = '';
+                }
+                return isValid;
+            };
+
+            const checkFormValidity = () => {
+                const isTipoValid = validateField(tipoViolencia, "Selecione o tipo de violação.");
+                const isDescricaoValid = validateField(descricao, "A descrição não pode estar vazia.");
+                submitButton.disabled = !(isTipoValid && isDescricaoValid);
+            };
+
+            // Adiciona listeners para validação em tempo real
+            tipoViolencia.addEventListener('change', checkFormValidity);
+            descricao.addEventListener('input', checkFormValidity);
+
+            // Lógica de envio do formulário
+            form.addEventListener("submit", (event) => {
+                event.preventDefault(); // Previne o envio padrão
+                checkFormValidity(); // Roda uma última validação
+
+                if (!submitButton.disabled) {
+                    // Simula a geração de um protocolo único
+                    const timestamp = Date.now();
+                    const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+                    const protocol = `PRT-${timestamp}-${randomPart}`;
+                    localStorage.setItem("denunciaProtocolo", protocol);
+                    window.location.href = "sucesso.html";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

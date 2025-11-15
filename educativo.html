@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canal Educativo - Protege+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header form-header">
+            <a href="index.html" class="back-button" aria-label="Voltar para a página inicial">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                    <path fill-rule="evenodd" d="M11.03 3.97a.75.75 0 010 1.06l-6.22 6.22H21a.75.75 0 010 1.5H4.81l6.22 6.22a.75.75 0 11-1.06 1.06l-7.5-7.5a.75.75 0 010-1.06l7.5-7.5a.75.75 0 011.06 0z" clip-rule="evenodd" />
+                </svg>
+            </a>
+            <h1>Canal Educativo</h1>
+        </header>
+
+        <main class="app-main">
+            <div class="search-container">
+                <input type="search" id="search-input" placeholder="Buscar por palavra-chave..." autocomplete="off">
+            </div>
+            <div class="article-list">
+                <!-- Skeleton placeholders -->
+                <div class="skeleton-card">
+                    <div class="skeleton-line skeleton-title"></div>
+                    <div class="skeleton-line skeleton-text"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-line skeleton-title"></div>
+                    <div class="skeleton-line skeleton-text"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-line skeleton-title"></div>
+                    <div class="skeleton-line skeleton-text"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 Protege+. Todos os direitos reservados.</p>
+            <p><a href="sobre.html">Sobre o Projeto</a></p>
+        </footer>
+
+    </div>
+
+    <script src="articles.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const articleListEl = document.querySelector('.article-list');
+            const searchInputEl = document.getElementById('search-input');
+
+            const renderArticles = (articlesToRender) => {
+                articleListEl.innerHTML = ''; // Limpa a lista antes de renderizar
+
+                if (Object.keys(articlesToRender).length === 0) {
+                    articleListEl.innerHTML = `<p class="no-results-message">Nenhum artigo encontrado.</p>`;
+                    return;
+                }
+
+                for (const articleId in articlesToRender) {
+                    const article = articlesToRender[articleId];
+                    const card = document.createElement('a');
+                    card.className = 'article-card';
+                    card.href = `artigo.html?id=${articleId}`;
+                    card.innerHTML = `<div class="article-card-content"><h3>${article.title}</h3><p>${article.summary}</p></div>`;
+                    articleListEl.appendChild(card);
+                }
+            };
+
+            // Simula um tempo de carregamento para que o skeleton seja visível
+            setTimeout(() => {
+                // Renderização inicial com todos os artigos
+                renderArticles(articles);
+
+                // Adiciona o listener para o evento de digitação na busca
+                searchInputEl.addEventListener('input', (event) => {
+                    const searchTerm = event.target.value.toLowerCase().trim();
+                    const filteredArticles = Object.fromEntries(
+                        Object.entries(articles).filter(([id, article]) => 
+                            article.title.toLowerCase().includes(searchTerm) || 
+                            article.summary.toLowerCase().includes(searchTerm)
+                        )
+                    );
+                    renderArticles(filteredArticles);
+                });
+            }, 500); // Atraso de 500ms para simular carregamento
+        });
+    </script>
+</body>
+</html>

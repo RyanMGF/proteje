@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artigo - Protege+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header form-header">
+            <a href="educativo.html" class="back-button" aria-label="Voltar para a lista de artigos">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                    <path fill-rule="evenodd" d="M11.03 3.97a.75.75 0 010 1.06l-6.22 6.22H21a.75.75 0 010 1.5H4.81l6.22 6.22a.75.75 0 11-1.06 1.06l-7.5-7.5a.75.75 0 010-1.06l7.5-7.5a.75.75 0 011.06 0z" clip-rule="evenodd" />
+                </svg>
+            </a>
+            <h1>Canal Educativo</h1>
+        </header>
+
+        <main class="app-main">
+            <article class="article-content">
+                <h2 id="article-title">Carregando...</h2>
+                <div id="article-body"></div>
+                <div class="article-actions">
+                    <button id="share-article-btn" class="btn btn-secondary">
+                        Compartilhar Artigo
+                    </button>
+                </div>
+                <div class="feedback-section">
+                    <h4>Este artigo foi útil?</h4>
+                    <div class="feedback-actions">
+                        <button id="like-btn" class="feedback-btn" aria-label="Artigo foi útil"><span>👍</span> Sim</button>
+                        <button id="dislike-btn" class="feedback-btn" aria-label="Artigo não foi útil"><span>👎</span> Não</button>
+                    </div>
+                    <p id="feedback-thanks" class="feedback-thanks">Obrigado pelo seu feedback!</p>
+                </div>
+            </article>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 Protege+. Todos os direitos reservados.</p>
+            <p><a href="sobre.html">Sobre o Projeto</a></p>
+        </footer>
+
+    </div>
+
+    <script src="articles.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const articleId = params.get('id');
+
+            const titleEl = document.getElementById('article-title');
+            const bodyEl = document.getElementById('article-body');
+            const shareBtn = document.getElementById('share-article-btn');
+            const likeBtn = document.getElementById('like-btn');
+            const dislikeBtn = document.getElementById('dislike-btn');
+            const feedbackThanks = document.getElementById('feedback-thanks');
+            const feedbackSection = document.querySelector('.feedback-section');
+
+            if (articleId && articles[articleId]) {
+                const article = articles[articleId];
+                const feedbackKey = `feedback-${articleId}`;
+
+                titleEl.textContent = article.title;
+                bodyEl.innerHTML = article.content;
+                document.title = `${article.title} - Protege+`; // Atualiza o título da aba
+
+                const handleFeedback = (feedback) => {
+                    localStorage.setItem(feedbackKey, feedback);
+                    updateFeedbackState(feedback);
+                };
+
+                const updateFeedbackState = (feedback) => {
+                    if (feedback) {
+                        likeBtn.disabled = true;
+                        dislikeBtn.disabled = true;
+                        feedbackThanks.classList.add('visible');
+                        if (feedback === 'like') {
+                            likeBtn.classList.add('active');
+                        } else if (feedback === 'dislike') {
+                            dislikeBtn.classList.add('active');
+                        }
+                    }
+                };
+
+                // Verifica o estado inicial do feedback
+                const savedFeedback = localStorage.getItem(feedbackKey);
+                updateFeedbackState(savedFeedback);
+
+                likeBtn.addEventListener('click', () => handleFeedback('like'));
+                dislikeBtn.addEventListener('click', () => handleFeedback('dislike'));
+
+                shareBtn.addEventListener('click', async () => {
+                    const shareData = {
+                        title: `Protege+: ${article.title}`,
+                        text: article.summary,
+                        url: window.location.href
+                    };
+
+                    if (navigator.share) {
+                        try {
+                            await navigator.share(shareData);
+                        } catch (err) {
+                            console.error("Erro ao compartilhar:", err);
+                        }
+                    } else {
+                        // Fallback para copiar o link
+                        navigator.clipboard.writeText(window.location.href);
+                        const originalText = shareBtn.textContent;
+                        shareBtn.textContent = 'Link Copiado!';
+                        shareBtn.disabled = true;
+                        setTimeout(() => {
+                            shareBtn.textContent = originalText;
+                            shareBtn.disabled = false;
+                        }, 2500);
+                    }
+                });
+            } else {
+                titleEl.textContent = "Artigo não encontrado";
+                bodyEl.innerHTML = "<p>O artigo que você está procurando não existe ou foi movido. Por favor, volte para o Canal Educativo e tente novamente.</p>";
+                feedbackSection.style.display = 'none';
+                shareBtn.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

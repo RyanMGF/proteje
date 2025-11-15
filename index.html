@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protege+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976d2">
+    <!-- Ícone para dispositivos Apple -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <!-- Splash Screen para dispositivos Apple (iOS) -->
+    <link rel="apple-touch-startup-image" href="icon-512.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                <path fill-rule="evenodd" d="M12.016 2.149a.75.75 0 00-1.032 0 11.209 11.209 0 00-7.834 7.834.75.75 0 000 1.032 11.209 11.209 0 007.834 7.834.75.75 0 001.032 0 11.209 11.209 0 007.834-7.834.75.75 0 000-1.032A11.209 11.209 0 0012.016 2.149zM9.5 11.25a.75.75 0 01.75-.75h.01a.75.75 0 01.75.75v.01a.75.75 0 01-.75.75h-.01a.75.75 0 01-.75-.75v-.01zM11.25 9.5a.75.75 0 00-.75.75v.01c0 .414.336.75.75.75h.01a.75.75 0 00.75-.75v-.01a.75.75 0 00-.75-.75h-.01zM12 12.75a.75.75 0 01.75-.75h.01a.75.75 0 01.75.75v.01a.75.75 0 01-.75.75h-.01a.75.75 0 01-.75-.75v-.01zM12.75 11.25a.75.75 0 00-.75.75v.01c0 .414.336.75.75.75h.01a.75.75 0 00.75-.75v-.01a.75.75 0 00-.75-.75h-.01zM14.5 9.5a.75.75 0 01.75-.75h.01a.75.75 0 01.75.75v.01a.75.75 0 01-.75.75h-.01a.75.75 0 01-.75-.75v-.01zM11.25 14.5a.75.75 0 00-.75.75v.01c0 .414.336.75.75.75h.01a.75.75 0 00.75-.75v-.01a.75.75 0 00-.75-.75h-.01z" clip-rule="evenodd" />
+            </svg>
+            <h1>Protege+</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar modo escuro">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.166 7.758a.75.75 0 00-1.06-1.061L3.515 8.29a.75.75 0 001.06 1.06l1.591-1.59z" /></svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-3.51 1.713-6.625 4.332-8.518a.75.75 0 01.819.162z" clip-rule="evenodd" /></svg>
+            </button>
+        </header>
+
+        <main class="app-main">
+            <section class="hero-section" aria-labelledby="hero-heading">
+                <div class="hero-icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" d="M12.016 2.149a.75.75 0 00-1.032 0 11.209 11.209 0 00-7.834 7.834.75.75 0 000 1.032 11.209 11.209 0 007.834 7.834.75.75 0 001.032 0 11.209 11.209 0 007.834-7.834.75.75 0 000-1.032A11.209 11.209 0 0012.016 2.149zM12 6.75a.75.75 0 01.75.75v6a.75.75 0 01-1.5 0v-6a.75.75 0 01.75-.75zm0 9a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <h2 id="hero-heading">Proteja uma criança com um clique</h2>
+                <p>Plataforma segura e 100% anônima para denunciar violações.</p>
+            </section>
+
+            <section class="action-buttons" aria-label="Ações principais">
+                <button id="btn-denuncia" class="btn btn-primary">
+                    Fazer Denúncia Anônima
+                </button>
+                <button id="btn-acompanhar" class="btn btn-secondary">
+                    Acompanhar Denúncia
+                </button>
+                <button id="btn-educativo" class="btn btn-tertiary">
+                    Saber Mais (Canal Educativo)
+                </button>
+                <button id="btn-mapa" class="btn btn-tertiary">
+                    Mapa de Incidência
+                </button>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 Protege+. Todos os direitos reservados.</p>
+            <p><a href="sobre.html">Sobre o Projeto</a></p>
+        </footer>
+
+        <button id="btn-panico" class="fab fab-panic" aria-label="Botão de Pânico">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                <path fill-rule="evenodd" d="M11.99 2.003c-1.34 0-2.61.34-3.74.99-1.13.65-2.14 1.5-2.98 2.5C4.43 6.63 3.63 7.8 3.01 9.09c-.62 1.28-.96 2.65-.96 4.03 0 1.38.34 2.75.96 4.03.62 1.28 1.42 2.46 2.26 3.49.84 1.03 1.85 1.87 2.98 2.5a10.03 10.03 0 003.74.99c1.34 0 2.61-.34 3.74-.99 1.13-.65 2.14-1.5 2.98-2.5.84-1.03 1.64-2.21 2.26-3.49.62-1.28.96-2.65.96-4.03s-.34-2.75-.96-4.03c-.62-1.28-1.42-2.46-2.26-3.49-.84-1.03-1.85-1.87-2.98-2.5a10.03 10.03 0 00-3.74-.99zM12 8.25a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 9a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />
+            </svg>
+        </button>
+
+        <button id="btn-chat" class="fab fab-chat" aria-label="Assistente Virtual">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                <path fill-rule="evenodd" d="M4.804 21.644A6.707 6.707 0 014 21C4 16.03 7.582 12 12 12s8 4.03 8 9a6.707 6.707 0 01-.804.644L12 18.066 4.804 21.644zM0 12C0 5.373 5.373 0 12 0s12 5.373 12 12c0 4.14-2.11 7.773-5.344 9.949L12 24l-6.656-2.051C2.11 19.773 0 16.14 0 12z" clip-rule="evenodd" />
+            </svg>
+            <span class="sr-only">Assistente Virtual</span>
+        </button>
+
+        <!-- Modal de Pânico (inicialmente oculto) -->
+        <div id="panic-modal-overlay" class="modal-overlay">
+            <div id="panic-modal" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+                <div id="modal-content" class="modal-content">
+                    <!-- O conteúdo do modal (título e descrição) será inserido aqui -->
+                </div>
+                <div id="modal-actions" class="modal-actions">
+                    <!-- Os botões do modal serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Janela do Assistente Virtual (Chat) -->
+        <div id="chat-widget" class="chat-widget">
+            <header class="chat-header">
+                <h3>Assistente Virtual</h3>
+                <div class="chat-header-actions">
+                    <button id="clear-chat-btn" class="chat-header-btn" aria-label="Limpar histórico">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 013.878.512.75.75 0 11-.256 1.478l-.209-.035-1.005 13.07a3 3 0 01-2.991 2.77H8.084a3 3 0 01-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 01-.256-1.478A48.567 48.567 0 017.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.9h.064c1.603 0 2.816 1.336 2.816 2.9zM1.5 6.75a.75.75 0 01.75-.75h19.5a.75.75 0 010 1.5H2.25a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <button id="close-chat-btn" class="chat-header-btn" aria-label="Fechar chat">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 011.06 0L12 10.94l5.47-5.47a.75.75 0 111.06 1.06L13.06 12l5.47 5.47a.75.75 0 11-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 01-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 010-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            <div id="chat-messages" class="chat-messages">
+                <!-- Mensagens do chat serão inseridas aqui -->
+            </div>
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Digite sua dúvida..." autocomplete="off">
+                <button type="submit" aria-label="Enviar mensagem">&gt;</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificação de Atualização do PWA -->
+    <div id="update-notification" class="update-notification">
+        <span>Uma nova versão está disponível!</span>
+        <button id="reload-button" class="btn-reload">Recarregar</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhar Denúncia - Protege+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header form-header">
+            <a href="index.html" class="back-button" aria-label="Voltar para a página inicial">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                    <path fill-rule="evenodd" d="M11.03 3.97a.75.75 0 010 1.06l-6.22 6.22H21a.75.75 0 010 1.5H4.81l6.22 6.22a.75.75 0 11-1.06 1.06l-7.5-7.5a.75.75 0 010-1.06l7.5-7.5a.75.75 0 011.06 0z" clip-rule="evenodd" />
+                </svg>
+            </a>
+            <h1>Acompanhar Denúncia</h1>
+        </header>
+
+        <main class="app-main">
+            <form id="form-acompanhar" class="form-denuncia">
+                <div class="form-group">
+                    <label for="protocolo">Número do Protocolo</label>
+                    <input type="text" id="protocolo" name="protocolo" placeholder="Insira o código recebido" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Consultar Status
+                    </button>
+                </div>
+            </form>
+
+            <div id="status-result" class="status-result">
+                <!-- O resultado da consulta aparecerá aqui -->
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 Protege+. Todos os direitos reservados.</p>
+            <p><a href="sobre.html">Sobre o Projeto</a></p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById('form-acompanhar');
+            const protocolInput = document.getElementById('protocolo');
+            const resultDiv = document.getElementById('status-result');
+
+            // Simulação de um banco de dados de status de denúncias
+            const fakeDatabase = {
+                "PRT-ANALISE-123": { status: "Em Análise", message: "A denúncia foi recebida e está sendo analisada por uma equipe especializada.", class: "status-analise" },
+                "PRT-CONSELHO-456": { status: "Encaminhada", message: "A denúncia foi verificada e encaminhada para o Conselho Tutelar da região para as devidas providências.", class: "status-encaminhada" },
+                "PRT-FINAL-789": { status: "Concluída", message: "A ação referente a esta denúncia foi concluída. Agradecemos sua colaboração para proteger uma criança.", class: "status-concluida" }
+            };
+
+            // Adiciona o protocolo recém-criado ao nosso banco de dados falso
+            const savedProtocol = localStorage.getItem('denunciaProtocolo');
+            if (savedProtocol && !fakeDatabase[savedProtocol]) {
+                fakeDatabase[savedProtocol] = { status: "Recebida", message: "Sua denúncia foi recebida e será encaminhada para análise pelas autoridades competentes.", class: "status-recebida" };
+            }
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const enteredProtocol = protocolInput.value.trim();
+                const result = fakeDatabase[enteredProtocol];
+
+                // Simulação de consulta ao banco de dados
+                if (result) {
+                    resultDiv.innerHTML = `<h4>Status: ${result.status}</h4><p>${result.message}</p>`;
+                    resultDiv.className = `status-result visible ${result.class}`;
+                } else {
+                    resultDiv.innerHTML = `<h4>Protocolo Não Encontrado</h4><p>Verifique o número digitado e tente novamente. Lembre-se que o protocolo é sensível a maiúsculas e minúsculas.</p>`;
+                    resultDiv.className = 'status-result visible status-erro';
+                }
+            });
+
+            // Adiciona uma dica com os protocolos de teste
+            const formGroup = protocolInput.parentElement;
+            const hint = document.createElement('small');
+            hint.innerHTML = `Dica de teste: Tente os protocolos <strong>${Object.keys(fakeDatabase).join(', ')}</strong>`;
+            formGroup.appendChild(hint);
+
+        });
+    </script>
+</body>
+</html>
