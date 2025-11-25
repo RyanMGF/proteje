@@ -4,8 +4,8 @@
     "description": "Plataforma segura e anônima para denunciar violações contra crianças e adolescentes.",
     "start_url": "/index.html",
     "display": "standalone",
-    "background_color": "#f8f9fa",
-    "theme_color": "#1976d2",
+    "background_color": "#f7f8fc",
+    "theme_color": "#0D47A1",
     "icons": [
         {
             "src": "icon-192.png",

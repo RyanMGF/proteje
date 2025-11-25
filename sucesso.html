@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Denúncia Enviada - Protege+</title>
+    <title>Denúncia Enviada com Sucesso - Protege+</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,57 +12,65 @@
 <body>
 
     <div class="app-container">
+        
+        <header class="app-header form-header">
+            <h1>Denúncia Enviada</h1>
+        </header>
+
         <main class="app-main success-page">
             <div class="success-icon-wrapper">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.06-1.06l-3.103 3.103-1.537-1.537a.75.75 0 00-1.06 1.06l2.067 2.067a.75.75 0 001.06 0l3.633-3.633z" clip-rule="evenodd" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
                 </svg>
             </div>
-            <h2>Denúncia Enviada com Sucesso!</h2>
-            <p>Sua denúncia foi registrada de forma anônima. Guarde este número de protocolo para acompanhar o andamento.</p>
-            
+
+            <h2>Sua denúncia foi registrada com sucesso!</h2>
+            <p>Guarde o número de protocolo abaixo para acompanhar o andamento. Este é o <strong>único</strong> registro da sua denúncia.</p>
+
             <div class="protocol-box">
                 <span id="protocol-number">Carregando...</span>
-                <button id="copy-protocol-btn" class="copy-btn" aria-label="Copiar protocolo">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M7.5 3.375c0-1.036.84-1.875 1.875-1.875h.375a3.75 3.75 0 013.75 3.75v1.875C13.5 8.16 12.84 9 12 9H5.25C4.41 9 3.75 8.16 3.75 7.312V5.25A1.875 1.875 0 015.625 3.375h1.875zM17.25 9.375c.621 0 1.125.504 1.125 1.125v9.375c0 .621-.504 1.125-1.125 1.125H9.375c-.621 0-1.125-.504-1.125-1.125V12h1.125v8.25h7.5V10.5h-1.125V9.375z" /></svg>
+                <button id="copy-btn" class="copy-btn" aria-label="Copiar protocolo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                        <path d="M7.5 3.375c0-1.036.84-1.875 1.875-1.875h.375a3.75 3.75 0 013.75 3.75v1.875h-1.5V7.125a2.25 2.25 0 00-2.25-2.25h-.375A.375.375 0 009 5.25v1.5H7.5V3.375z" />
+                        <path fill-rule="evenodd" d="M8.25 4.5A.75.75 0 019 5.25v1.5H7.5V5.25A.75.75 0 018.25 4.5zM6 6.75A.75.75 0 016.75 6h10.5a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V6.75zM7.5 7.5v9h9V7.5h-9z" clip-rule="evenodd" />
+                    </svg>
                 </button>
             </div>
 
-            <a href="index.html" class="btn btn-secondary">Voltar para o Início</a>
+            <div class="form-actions">
+                <a href="index.html" class="btn btn-secondary">Voltar para o Início</a>
+            </div>
         </main>
 
         <footer class="app-footer">
-            <p>&copy; 2025 Protege+. Todos os direitos reservados.</p>
-            <p><a href="sobre.html">Sobre o Projeto</a></p>
+            <p>&copy; 2024 Protege+. Todos os direitos reservados.</p>
         </footer>
+
     </div>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const protocol = localStorage.getItem('denunciaProtocolo');
             const protocolNumberEl = document.getElementById('protocol-number');
-            const copyBtn = document.getElementById('copy-protocol-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const protocolBox = copyBtn.parentElement;
 
-            if (protocol && protocolNumberEl) {
+            const protocol = localStorage.getItem("denunciaProtocolo");
+            if (protocol) {
                 protocolNumberEl.textContent = protocol;
-
-                copyBtn.addEventListener('click', () => {
-                    navigator.clipboard.writeText(protocol).then(() => {
-                        const originalIcon = copyBtn.innerHTML;
-                        copyBtn.innerHTML = 'Copiado!';
-                        copyBtn.disabled = true;
-                        setTimeout(() => {
-                            copyBtn.innerHTML = originalIcon;
-                            copyBtn.disabled = false;
-                        }, 2000);
-                    }).catch(err => {
-                        alert('Falha ao copiar. Por favor, copie manualmente.');
-                    });
-                });
             } else {
-                protocolNumberEl.textContent = "Erro ao gerar";
-                copyBtn.style.display = 'none';
+                protocolNumberEl.textContent = "ERRO-404";
             }
+
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(protocol).then(() => {
+                    const feedback = document.createElement('span');
+                    feedback.className = 'copy-feedback';
+                    feedback.textContent = 'Copiado!';
+                    protocolBox.appendChild(feedback);
+
+                    setTimeout(() => feedback.remove(), 2000);
+                });
+            });
         });
     </script>
 </body>

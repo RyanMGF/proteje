@@ -91,10 +91,16 @@ class ChatWidget {
 
     _addMessage(text, sender) {
         // Adiciona à interface
-        const messageElement = document.createElement("div");
-        messageElement.classList.add("message", sender);
-        messageElement.textContent = text;
-        this.messagesContainer.appendChild(messageElement);
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message', sender);
+
+        if (isHtml) {
+            messageElement.innerHTML = text;
+        } else {
+            messageElement.textContent = text;
+        }
+
+        this.messagesContainer.append(messageElement);
         this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight; // Auto-scroll
 
         // Adiciona ao estado e salva no localStorage
@@ -139,12 +145,14 @@ class ChatWidget {
     }
 
     _showTypingIndicator() {
-        this._addMessage('<span></span><span></span><span></span>', 'typing-indicator');
+        this._addMessage('<span></span><span></span><span></span>', 'typing-indicator', true);
     }
 
     _hideTypingIndicator() {
-        const indicator = document.getElementById('typing-indicator');
-        if (indicator) indicator.remove();
+        const indicator = this.messagesContainer.querySelector('.typing-indicator');
+        if (indicator) {
+            indicator.remove();
+        }
     }
 
     _handleFormSubmit(event) {
@@ -185,26 +193,29 @@ class ChatWidget {
 
 // --- Inicialização da Aplicação ---
 document.addEventListener("DOMContentLoaded", () => {
-    // Instancia os componentes
-    const panicModal = new Modal('panic-modal-overlay');
-    const chatWidget = new ChatWidget('chat-widget');
+    const SELECTORS = {
+        denuncia: 'btn-denuncia',
+        acompanhar: 'btn-acompanhar',
+        panico: 'btn-panico',
+        chat: 'btn-chat',
+        educativo: 'btn-educativo',
+        mapa: 'btn-mapa',
+        themeToggle: 'theme-toggle',
+        panicModal: 'panic-modal-overlay',
+        chatWidget: 'chat-widget',
+    };
 
-    // Seleciona os botões de ação
-    const btnDenuncia = document.getElementById("btn-denuncia");
-    const btnAcompanhar = document.getElementById("btn-acompanhar");
-    const btnPanico = document.getElementById("btn-panico");
-    const btnChat = document.getElementById("btn-chat");
-    const btnEducativo = document.getElementById("btn-educativo");
-    const btnMapa = document.getElementById("btn-mapa");    
-    const themeToggle = document.getElementById("theme-toggle");
+    // Instancia os componentes
+    const panicModal = new Modal(SELECTORS.panicModal);
+    const chatWidget = new ChatWidget(SELECTORS.chatWidget);
 
     // Define os eventos de clique
-    btnDenuncia.addEventListener("click", () => window.location.href = 'denuncia.html');
-    btnAcompanhar.addEventListener("click", () => window.location.href = 'acompanhar.html');
-    btnChat.addEventListener("click", () => chatWidget.show());
-    btnEducativo.addEventListener("click", () => window.location.href = 'educativo.html');
-    btnMapa.addEventListener("click", () => window.location.href = 'mapa.html');
-    btnPanico.addEventListener("click", () => handlePanicClick());
+    document.getElementById(SELECTORS.denuncia)?.addEventListener("click", () => window.location.href = 'denuncia.html');
+    document.getElementById(SELECTORS.acompanhar)?.addEventListener("click", () => window.location.href = 'acompanhar.html');
+    document.getElementById(SELECTORS.chat)?.addEventListener("click", () => chatWidget.show());
+    document.getElementById(SELECTORS.educativo)?.addEventListener("click", () => window.location.href = 'educativo.html');
+    document.getElementById(SELECTORS.mapa)?.addEventListener("click", () => window.location.href = 'mapa.html');
+    document.getElementById(SELECTORS.panico)?.addEventListener("click", () => handlePanicClick());
 
     // --- Lógica do Modo Escuro ---
     const applyTheme = (theme) => {
@@ -216,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem('theme', theme);
     };
 
-    themeToggle.addEventListener('click', () => {
+    document.getElementById(SELECTORS.themeToggle)?.addEventListener('click', () => {
         const currentTheme = localStorage.getItem('theme') || 'light';
         const newTheme = currentTheme === 'light' ? 'dark' : 'light';
         applyTheme(newTheme);
@@ -248,7 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if ("geolocation" in navigator) {
             navigator.geolocation.getCurrentPosition(
                 (position) => {
-                    const { latitude, longitude } = position.coords;
+                    const { latitude, longitude } = position.coords; // Use const
                     panicModal.show(
                         `<h3 id="modal-title">Alerta Enviado com Sucesso!</h3>
                          <div id="modal-description"><p>Sua localização (Lat: ${latitude.toFixed(5)}, Lon: ${longitude.toFixed(5)}) foi enviada para as autoridades. Ajuda está a caminho.</p>

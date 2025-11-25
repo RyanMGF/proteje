@@ -62,6 +62,10 @@
             const dislikeBtn = document.getElementById('dislike-btn');
             const feedbackThanks = document.getElementById('feedback-thanks');
             const feedbackSection = document.querySelector('.feedback-section');
+            const qrModal = document.getElementById('qr-code-modal');
+            const qrCodeImg = document.getElementById('qr-code-img');
+            const qrCodeUrl = document.querySelector('.qr-code-url');
+            const closeQrModalBtn = document.getElementById('close-qr-modal-btn');
 
             if (articleId && articles[articleId]) {
                 const article = articles[articleId];
@@ -110,17 +114,19 @@
                             console.error("Erro ao compartilhar:", err);
                         }
                     } else {
-                        // Fallback para copiar o link
-                        navigator.clipboard.writeText(window.location.href);
-                        const originalText = shareBtn.textContent;
-                        shareBtn.textContent = 'Link Copiado!';
-                        shareBtn.disabled = true;
-                        setTimeout(() => {
-                            shareBtn.textContent = originalText;
-                            shareBtn.disabled = false;
-                        }, 2500);
+                        // Fallback para desktop: mostrar modal com QR Code
+                        const url = window.location.href;
+                        // Usamos uma API pública para gerar o QR Code
+                        qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+                        qrCodeUrl.textContent = url;
+                        qrModal.classList.add('visible');
                     }
                 });
+
+                // Eventos para fechar o modal
+                closeQrModalBtn.addEventListener('click', () => qrModal.classList.remove('visible'));
+                qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('visible'); });
+
             } else {
                 titleEl.textContent = "Artigo não encontrado";
                 bodyEl.innerHTML = "<p>O artigo que você está procurando não existe ou foi movido. Por favor, volte para o Canal Educativo e tente novamente.</p>";
